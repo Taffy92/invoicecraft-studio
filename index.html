@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>InvoiceCraft Studio — Free 100% Local Freelance Invoice, Quote &amp; Receipt PDF Generator</title>
+  <meta name="description" content="Create executive A4 freelance invoices, bilingual EN/中文 quotes, and payment receipts as instant PDF downloads — 100% private in your browser with zero account or server upload." />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="stylesheet" href="styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "InvoiceCraft Studio",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web Browser",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img src="favicon.svg" alt="" width="28" height="28" />
+      <div>
+        <strong>InvoiceCraft Studio</strong>
+        <span class="sub">100% Browser-Local Freelance Invoice &amp; Quote PDF Generator</span>
+      </div>
+    </div>
+    <div class="top-right">
+      <span class="balance-chip">Balance Due: <strong id="live-balance">$0.00</strong></span>
+      <span id="pro-badge" class="pill">FREE TIER</span>
+      <button type="button" id="open-pro-btn" class="btn-pro">Unlock Pro ($9 / ¥29)</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="editor">
+      <div class="grid-3">
+        <label class="field"><span>Language / 语言</span>
+          <select id="lang-select">
+            <option value="en">English</option>
+            <option value="zh">中文 / 双语</option>
+          </select>
+        </label>
+        <label class="field"><span>Document Type</span>
+          <select id="doctype-select">
+            <option value="invoice">Invoice / 结算单</option>
+            <option value="quote">Quotation / 报价单</option>
+            <option value="receipt">Receipt / 收据</option>
+          </select>
+        </label>
+        <label class="field"><span>Currency</span>
+          <select id="currency-select"></select>
+        </label>
+      </div>
+
+      <div class="grid-3">
+        <label class="field"><span>Invoice #</span><input id="inv-number" type="text" /></label>
+        <label class="field"><span>Issue Date</span><input id="issue-date" type="date" /></label>
+        <label class="field"><span>Due Date</span><input id="due-date" type="date" /></label>
+      </div>
+
+      <div class="grid-2">
+        <div class="box">
+          <h3>From (Your Business)</h3>
+          <input id="from-name" type="text" placeholder="Your Studio / Name" />
+          <input id="from-email" type="text" placeholder="Email / Website" />
+          <textarea id="from-address" rows="2" placeholder="Address / Tax ID"></textarea>
+          <label class="file-label">Brand Logo (optional): <input id="logo-upload" type="file" accept="image/*" /></label>
+        </div>
+        <div class="box">
+          <h3>Bill To (Client)</h3>
+          <input id="to-name" type="text" placeholder="Client Company / Name" />
+          <input id="to-email" type="text" placeholder="Client Email" />
+          <textarea id="to-address" rows="2" placeholder="Client Address"></textarea>
+        </div>
+      </div>
+
+      <div class="box">
+        <div class="box-head">
+          <h3>Line Items</h3>
+          <button type="button" id="add-item-btn" class="btn-secondary">+ Add Item</button>
+        </div>
+        <table class="items-table">
+          <thead>
+            <tr><th>Description</th><th style="width:76px">Qty</th><th style="width:104px">Rate</th><th style="width:36px"></th></tr>
+          </thead>
+          <tbody id="items-tbody"></tbody>
+        </table>
+      </div>
+
+      <div class="grid-4">
+        <label class="field"><span>Discount Mode</span>
+          <select id="discount-type">
+            <option value="percent">% Percent</option>
+            <option value="fixed">Fixed Amount</option>
+          </select>
+        </label>
+        <label class="field"><span>Discount</span><input id="discount-value" type="number" min="0" step="0.5" /></label>
+        <label class="field"><span>Tax / VAT (%)</span><input id="tax-rate" type="number" min="0" max="100" step="0.5" /></label>
+        <label class="field"><span>Deposit Paid</span><input id="deposit-paid" type="number" min="0" step="1" /></label>
+      </div>
+
+      <div class="grid-2">
+        <label class="field"><span>Payment Instructions (Bank / Wise / PayPal / Alipay)</span><textarea id="payment-details" rows="3"></textarea></label>
+        <label class="field"><span>Notes &amp; Terms</span><textarea id="notes-input" rows="3"></textarea></label>
+      </div>
+
+      <div class="box">
+        <h3>Executive PDF Theme</h3>
+        <div id="theme-grid" class="theme-grid"></div>
+        <div class="pro-row">
+          <label class="check-label"><input type="checkbox" id="hide-wm-toggle" disabled /> Remove Footer Branding <span class="pro-tag">PRO</span></label>
+          <label class="file-label">Embed Payment QR Code <span class="pro-tag">PRO</span>: <input id="qr-upload" type="file" accept="image/*" disabled /></label>
+        </div>
+      </div>
+
+      <div class="box">
+        <div class="box-head">
+          <h3>Local Invoice Book (Browser Only)</h3>
+          <button type="button" id="save-book-btn" class="btn-secondary">Save to Local Book</button>
+        </div>
+        <div id="history-list" class="history-list"></div>
+      </div>
+    </section>
+
+    <section class="preview">
+      <div class="preview-actions">
+        <button type="button" id="download-pdf-btn" class="btn-primary">Download A4 PDF</button>
+        <button type="button" id="download-png-btn" class="btn-secondary">Download High-Res PNG</button>
+      </div>
+      <div class="stage">
+        <canvas id="invoice-canvas"></canvas>
+      </div>
+      <footer class="matrix-footer">
+        <strong>Zero-Backend Micro-Tool Suite:</strong>
+        <a href="https://taffy92.github.io/cardcraft-studio/" target="_blank" rel="noopener">CardCraft Studio (Markdown → 4K Carousels)</a> ·
+        <a href="https://taffy92.github.io/pantryguard-desk/" target="_blank" rel="noopener">PantryGuard Desk (Food Safety AI)</a> ·
+        <a href="https://taffy92.github.io/additive-atlas/" target="_blank" rel="noopener">AdditiveAtlas (EU/US Additive Oracle)</a>
+      </footer>
+    </section>
+  </main>
+
+  <dialog id="pro-modal" class="pro-modal">
+    <div class="modal-head">
+      <h2>Unlock InvoiceCraft Studio Pro</h2>
+      <button type="button" id="close-pro-btn" class="btn-ghost">✕</button>
+    </div>
+    <p class="muted">One-time lifetime unlock (<strong>$9 USD / ¥29 RMB</strong>) — 100% offline browser verification, zero monthly fees.</p>
+    <ul class="perks">
+      <li>✓ <strong>3 Executive Pro Themes</strong> (Obsidian Gold, Legal Serif, Nordic Agency)</li>
+      <li>✓ <strong>Embed Payment QR Code</strong> (WeChat / Alipay / PayPal / Wise QR right on the A4 PDF)</li>
+      <li>✓ <strong>Remove Footer Branding</strong> for crisp white-label client billing</li>
+    </ul>
+    <form id="pro-form" class="pro-form">
+      <label for="pro-key-input"><strong>Enter Lifetime License Key</strong></label>
+      <div class="key-row">
+        <input id="pro-key-input" type="text" placeholder="ICPRO-XXXX-XXXX-XXXX" required />
+        <button type="submit" class="btn-primary">Activate</button>
+      </div>
+      <p id="pro-msg" class="key-msg" role="status"></p>
+    </form>
+  </dialog>
+</body>
+</html>
