@@ -145,20 +145,44 @@
 
   <dialog id="pro-modal" class="pro-modal">
     <div class="modal-head">
-      <h2>Unlock InvoiceCraft Studio Pro</h2>
+      <h2>解锁 InvoiceCraft Studio Pro · 永久买断</h2>
       <button type="button" id="close-pro-btn" class="btn-ghost">✕</button>
     </div>
-    <p class="muted">One-time lifetime unlock (<strong>$9 USD / ¥29 RMB</strong>) — 100% offline browser verification, zero monthly fees.</p>
+    <p class="muted">一次性买断 <strong>¥29 RMB（$9 USD）</strong> — 100% 浏览器本地离线验证，零月费、永久有效。</p>
     <ul class="perks">
-      <li>✓ <strong>3 Executive Pro Themes</strong> (Obsidian Gold, Legal Serif, Nordic Agency)</li>
-      <li>✓ <strong>Embed Payment QR Code</strong> (WeChat / Alipay / PayPal / Wise QR right on the A4 PDF)</li>
-      <li>✓ <strong>Remove Footer Branding</strong> for crisp white-label client billing</li>
+      <li>✓ <strong>解锁 3 套高管/律所/工作室高级主题</strong>（Obsidian Gold / Legal Serif / Nordic Agency）</li>
+      <li>✓ <strong>账单内嵌收款二维码</strong>（在 A4 PDF 底部直接放微信 / 支付宝 / PayPal / Wise 收款码）</li>
+      <li>✓ <strong>彻底去除底部品牌水印</strong>，白标交付甲方更专业</li>
     </ul>
+
+    <div class="qr-pay-box">
+      <div class="qr-pay-head">
+        <strong>微信 / 支付宝扫码直购（¥29 永久有效）</strong>
+        <span class="qr-badge-fast">免注册 · 零手续费</span>
+      </div>
+      <div class="qr-grid">
+        <figure class="qr-card qr-wechat">
+          <img src="assets/pay-wechat.jpg" alt="微信支付收款码 ¥29" loading="lazy" />
+          <figcaption>微信扫一扫 · 支付 <strong>¥29</strong></figcaption>
+        </figure>
+        <figure class="qr-card qr-alipay">
+          <img src="assets/pay-alipay.jpg" alt="支付宝收款码 ¥29" loading="lazy" />
+          <figcaption>支付宝扫一扫 · 支付 <strong>¥29</strong></figcaption>
+        </figure>
+      </div>
+      <div class="qr-steps">
+        <strong>付款后 1 步领激活码：</strong>扫码支付 ¥29（付款备注写上你的邮箱），点击下方按钮或发邮件到 <code>xtf116622@gmail.com</code>（附付款截图/时间），即可收到专属 <code>ICPRO-</code> 永久激活码！
+      </div>
+      <a class="btn-pro qr-mail-btn" href="mailto:xtf116622@gmail.com?subject=%5BInvoiceCraft%20Pro%5D%20%E5%B7%B2%E4%BB%98%E6%AC%BE%C2%A529%E9%A2%86%E5%8F%96%E6%B0%B8%E4%B9%85%E6%BF%80%E6%B4%BB%E7%A0%81&body=%E6%82%A8%E5%A5%BD%EF%BC%8C%E6%88%91%E5%B7%B2%E6%89%AB%E7%A0%81%E6%94%AF%E4%BB%98%20%C2%A529%20%E8%B4%AD%E4%B9%B0%20InvoiceCraft%20Studio%20Pro%E3%80%82%0A%0A%E6%94%AF%E4%BB%98%E6%96%B9%E5%BC%8F%EF%BC%88%E5%BE%AE%E4%BF%A1%2F%E6%94%AF%E4%BB%98%E5%AE%9D%EF%BC%89%EF%BC%9A%0A%E6%94%AF%E4%BB%98%E6%97%B6%E9%97%B4%EF%BC%9A%0A%E8%AF%B7%E5%9B%9E%E5%A4%8D%E6%B0%B8%E4%B9%85%E6%BF%80%E6%B4%BB%E7%A0%81%EF%BC%8C%E8%B0%A2%E8%B0%A2%EF%BC%81">
+        已扫码付款？点此一键发邮件领激活码 ✉
+      </a>
+    </div>
+
     <form id="pro-form" class="pro-form">
-      <label for="pro-key-input"><strong>Enter Lifetime License Key</strong></label>
+      <label for="pro-key-input"><strong>输入永久激活码 / Enter Lifetime License Key</strong></label>
       <div class="key-row">
         <input id="pro-key-input" type="text" placeholder="ICPRO-XXXX-XXXX-XXXX" required />
-        <button type="submit" class="btn-primary">Activate</button>
+        <button type="submit" class="btn-primary">立即激活 / Activate</button>
       </div>
       <p id="pro-msg" class="key-msg" role="status"></p>
     </form>
